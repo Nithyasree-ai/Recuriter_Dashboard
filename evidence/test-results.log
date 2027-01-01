@@ -1,0 +1,14 @@
+✔ T01 — Normal case: reconcile 24 records, filter endpoints, review flow & working export (242.2751ms)
+✔ T02 — Empty / missing-input case: flags empty datasets and missing fields without imputation (42.0925ms)
+✔ T03 — Constraint violations: invalid enums, malformed ID, invalid calendar date, duplicate ID, bad filters (57.3267ms)
+✔ T04 — Role awareness & RBAC gating: viewer is read-only; viewer-assigned records require explicit override (83.3992ms)
+✔ T05 — Date format classification (synthetic labels + ISO-8601) & original file immutability (5.55ms)
+✔ T06 — Static dashboard UI, security headers, and path traversal guard (43.9066ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 756.8102

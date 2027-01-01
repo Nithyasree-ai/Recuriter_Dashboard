@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swynex Technologies — Recruiter Dashboard (Synthetic Practice)</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Mandatory Synthetic Practice Banner -->
+    <div class="synthetic-banner" role="alert">
+      <div class="synthetic-banner__inner">
+        <span class="synthetic-badge">SYNTHETIC PRACTICE DATA</span>
+        <span class="synthetic-banner__text">
+          Swynex Technologies simulated recruitment portal (Curriculum V2 / Task 03) — local sandbox execution only. Do not enter real PII, credentials, or API keys.
+        </span>
+      </div>
+    </div>
+
+    <!-- Top Application Bar -->
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">SX</div>
+          <div class="brand__text">
+            <h1 class="brand__title">Recruiter Dashboard</h1>
+            <p class="brand__subtitle">
+              Swynex Technologies · <span class="tag-subtle">Task 03 · Local Sandbox</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar__controls">
+          <div id="reconcileBadge" class="status-pill status-pill--neutral" title="Reconciliation status between mock-input.json and practice-data.csv">
+            <span class="dot"></span>
+            <span>Checking sources...</span>
+          </div>
+
+          <div class="role-switcher" role="group" aria-label="Acting reviewer role">
+            <span class="role-switcher__label">Acting Role</span>
+            <button type="button" class="role-btn is-active" data-actor-role="recruiter" id="roleRecruiterBtn">
+              Recruiter
+            </button>
+            <button type="button" class="role-btn" data-actor-role="viewer" id="roleViewerBtn">
+              Viewer
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="tabs" aria-label="Dashboard sections">
+        <div class="tabs__inner">
+          <button type="button" class="tab-btn is-active" data-tab="applications">
+            Applications <span class="tab-count" id="tabAppCount">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="validation">
+            Validation Lab
+          </button>
+          <button type="button" class="tab-btn" data-tab="lineage">
+            Data Dictionary &amp; Lineage
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Viewer Mode Notice -->
+      <div id="viewerModeNotice" class="mode-notice hidden" role="status">
+        <strong>Read-Only Viewer Mode:</strong> You are inspecting the portal as <code>viewer</code>. Review edits, working-file writes, and resets are disabled in the UI and rejected by the API with HTTP <code>403 READ_ONLY_ROLE</code>. Switch to <strong>Recruiter</strong> to submit review decisions.
+      </div>
+
+      <!-- Global Error Banner -->
+      <div id="globalError" class="error-banner hidden" role="alert"></div>
+
+      <!-- TAB 1: APPLICATIONS DASHBOARD -->
+      <section id="tab-applications" class="tab-panel is-active">
+        <!-- Summary KPI Cards -->
+        <section class="kpi-grid" aria-label="Application summary metrics">
+          <button type="button" class="kpi-card" data-kpi-filter="all">
+            <span class="kpi-card__label">Total Applications</span>
+            <span class="kpi-card__value" id="kpiTotal">—</span>
+            <span class="kpi-card__meta" id="kpiReviewedMeta">0 reviewed</span>
+          </button>
+          <button type="button" class="kpi-card kpi-card--open" data-kpi-filter="open">
+            <span class="kpi-card__label">Open</span>
+            <span class="kpi-card__value" id="kpiOpen">—</span>
+            <span class="kpi-card__meta">Active queue</span>
+          </button>
+          <button type="button" class="kpi-card kpi-card--pending" data-kpi-filter="pending">
+            <span class="kpi-card__label">Pending</span>
+            <span class="kpi-card__value" id="kpiPending">—</span>
+            <span class="kpi-card__meta">Awaiting review</span>
+          </button>
+          <button type="button" class="kpi-card kpi-card--closed" data-kpi-filter="closed">
+            <span class="kpi-card__label">Closed</span>
+            <span class="kpi-card__value" id="kpiClosed">—</span>
+            <span class="kpi-card__meta">Decision logged</span>
+          </button>
+          <button type="button" class="kpi-card kpi-card--flagged" data-kpi-filter="flagged">
+            <span class="kpi-card__label">Missing / Flagged</span>
+            <span class="kpi-card__value" id="kpiFlagged">—</span>
+            <span class="kpi-card__meta" id="kpiFlaggedMeta">Strict validation</span>
+          </button>
+        </section>
+
+        <!-- Filter & Action Toolbar -->
+        <section class="card toolbar-card">
+          <div class="toolbar-top">
+            <div class="status-pills" role="group" aria-label="Filter by status">
+              <button type="button" class="filter-pill is-active" data-status="all">
+                All <span class="pill-count" id="countAll">0</span>
+              </button>
+              <button type="button" class="filter-pill" data-status="open">
+                Open <span class="pill-count" id="countOpen">0</span>
+              </button>
+              <button type="button" class="filter-pill" data-status="pending">
+                Pending <span class="pill-count" id="countPending">0</span>
+              </button>
+              <button type="button" class="filter-pill" data-status="closed">
+                Closed <span class="pill-count" id="countClosed">0</span>
+              </button>
+            </div>
+
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn--secondary btn--sm" id="btnDownloadJson">
+                Download JSON
+              </button>
+              <button type="button" class="btn btn--secondary btn--sm" id="btnDownloadCsv">
+                Download CSV
+              </button>
+              <button type="button" class="btn btn--primary btn--sm" id="btnSaveWorking">
+                Save Working Output
+              </button>
+              <button type="button" class="btn btn--ghost-danger btn--sm" id="btnResetWorking">
+                Reset Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-filters">
+            <label class="field-group field-group--search">
+              <span class="field-label">Search application_id</span>
+              <input
+                type="search"
+                id="searchInput"
+                class="input"
+                placeholder="e.g. APPLICATION-0001"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Role</span>
+              <select id="roleFilter" class="select">
+                <option value="all">All roles</option>
+                <option value="owner">owner</option>
+                <option value="agent">agent</option>
+                <option value="requester">requester</option>
+                <option value="__missing__">Missing only</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Reviewer Role</span>
+              <select id="reviewerRoleFilter" class="select">
+                <option value="all">All reviewer roles</option>
+                <option value="recruiter">recruiter</option>
+                <option value="viewer">viewer</option>
+                <option value="__missing__">Missing only</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Submitted Date Format</span>
+              <select id="dateFormatFilter" class="select">
+                <option value="all">All formats</option>
+                <option value="synthetic_label">Synthetic label (non-ISO)</option>
+                <option value="iso">ISO-8601 date/time</option>
+                <option value="missing">Missing</option>
+                <option value="malformed">Malformed</option>
+              </select>
+            </label>
+
+            <div class="field-group field-group--btn">
+              <span class="field-label">&nbsp;</span>
+              <button type="button" class="btn btn--secondary" id="btnClearFilters">
+                Clear Filters
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-summary">
+            <span id="resultsSummary">Loading applications...</span>
+            <span id="exportMeta" class="muted"></span>
+          </div>
+        </section>
+
+        <!-- Applications Data Table -->
+        <section class="card table-card">
+          <div class="table-wrap">
+            <table class="data-table" id="applicationsTable">
+              <thead>
+                <tr>
+                  <th>
+                    <button type="button" class="sort-btn" data-sort="application_id">
+                      application_id <span class="sort-arrow" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th>
+                    <button type="button" class="sort-btn" data-sort="role">
+                      role <span class="sort-arrow" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th>
+                    <button type="button" class="sort-btn" data-sort="status">
+                      status <span class="sort-arrow" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th>
+                    <button type="button" class="sort-btn" data-sort="submitted_date">
+                      submitted_date <span class="sort-arrow" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th>
+                    <button type="button" class="sort-btn" data-sort="reviewer_role">
+                      reviewer_role <span class="sort-arrow" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th>Integrity</th>
+                  <th>
+                    <button type="button" class="sort-btn" data-sort="review_state">
+                      Review <span class="sort-arrow" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th class="col-action">Action</th>
+                </tr>
+              </thead>
+              <tbody id="applicationsBody">
+                <tr>
+                  <td colspan="8" class="empty-cell">Loading synthetic records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- TAB 2: LIVE VALIDATION LAB -->
+      <section id="tab-validation" class="tab-panel">
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2>Live Schema &amp; Constraint Validation Lab</h2>
+              <p class="muted">
+                Tests payloads directly against <code>POST /api/validate</code> without mutating the working copy. Use presets below to observe T01 (normal), T02 (empty / missing), and T03 (constraint violation) API responses verbatim.
+              </p>
+            </div>
+          </div>
+
+          <div class="preset-bar">
+            <button type="button" class="btn btn--secondary btn--sm" data-preset="valid_synthetic">
+              T01: Valid (Synthetic Date)
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" data-preset="valid_iso">
+              T01b: Valid (ISO-8601 Date)
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" data-preset="empty_dataset">
+              T02a: Empty Dataset ([])
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" data-preset="missing_field">
+              T02b: Missing Required Field
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" data-preset="invalid_enum">
+              T03a: Invalid Enum (status/role)
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" data-preset="bad_id">
+              T03b: Malformed application_id
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" data-preset="bad_date">
+              T03c: Invalid Calendar Date
+            </button>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-col">
+              <label class="field-label" for="validatePayload">JSON Request Payload</label>
+              <textarea id="validatePayload" class="code-textarea" spellcheck="false"></textarea>
+              <div class="lab-actions">
+                <button type="button" class="btn btn--primary" id="btnRunValidate">
+                  Run Live Validation
+                </button>
+                <span class="muted">Calls <code>POST /api/validate</code> (read-only)</span>
+              </div>
+            </div>
+
+            <div class="lab-col">
+              <div class="response-header">
+                <span class="field-label">Observed API Response</span>
+                <span id="validateHttpBadge" class="badge badge--neutral">Not run yet</span>
+              </div>
+              <div id="validateFindings" class="findings-box muted">
+                Choose a preset or edit the JSON payload, then click <strong>Run Live Validation</strong>.
+              </div>
+              <pre id="validateRawOutput" class="code-output">{}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DATA DICTIONARY & LINEAGE -->
+      <section id="tab-lineage" class="tab-panel">
+        <div class="lineage-grid">
+          <div class="card section-card">
+            <h2>Workflow &amp; Data Lineage</h2>
+            <p class="muted">Original input files remain strictly untouched. All review updates are isolated inside the working copy and exported to <code>data/</code>.</p>
+            <div class="lineage-flow">
+              <div class="lineage-step">
+                <span class="lineage-step__num">1</span>
+                <strong>Original Inputs (Read-Only)</strong>
+                <span><code>mock-input.json</code> &amp; <code>practice-data.csv</code></span>
+              </div>
+              <div class="lineage-arrow" aria-hidden="true">→</div>
+              <div class="lineage-step">
+                <span class="lineage-step__num">2</span>
+                <strong>Reconcile &amp; Validate</strong>
+                <span>Strict 5-field check; zero silent imputation</span>
+              </div>
+              <div class="lineage-arrow" aria-hidden="true">→</div>
+              <div class="lineage-step">
+                <span class="lineage-step__num">3</span>
+                <strong>Working Copy &amp; Review</strong>
+                <span>In-memory edits + audit trail</span>
+              </div>
+              <div class="lineage-arrow" aria-hidden="true">→</div>
+              <div class="lineage-step">
+                <span class="lineage-step__num">4</span>
+                <strong>Working Outputs</strong>
+                <span><code>data/working-output.json</code> &amp; <code>.csv</code></span>
+              </div>
+            </div>
+
+            <div id="reconciliationPanel" class="reconcile-details">
+              Loading reconciliation report...
+            </div>
+          </div>
+
+          <div class="card section-card">
+            <h2>Documented Data Dictionary (<code>data-dictionary.csv</code>)</h2>
+            <p class="muted">Served live from the workspace schema file alongside the exact 5 input fields.</p>
+            <div class="table-wrap">
+              <table class="data-table data-table--compact">
+                <thead>
+                  <tr>
+                    <th>field</th>
+                    <th>data_type</th>
+                    <th>required</th>
+                    <th>allowed_values</th>
+                    <th>format_or_pattern</th>
+                    <th>missing_value_rule</th>
+                    <th>example</th>
+                  </tr>
+                </thead>
+                <tbody id="dictionaryBody">
+                  <tr><td colspan="7" class="empty-cell">Loading data dictionary...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Slide-Over Recruiter Review Drawer -->
+    <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+    <aside
+      id="reviewDrawer"
+      class="drawer hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+    >
+      <div class="drawer__header">
+        <div>
+          <p class="drawer__eyebrow">Recruiter Review Screen</p>
+          <h2 id="drawerTitle" class="drawer__title">APPLICATION-0000</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseDrawer" aria-label="Close review drawer">
+          ×
+        </button>
+      </div>
+
+      <div class="drawer__body" id="drawerBody">
+        <!-- Status banner area -->
+        <div id="drawerBadges" class="drawer-badges"></div>
+        <div id="drawerError" class="error-banner hidden" role="alert"></div>
+
+        <!-- 5 Exact Input Fields Inspection -->
+        <section class="drawer-section">
+          <h3>5 Required Input Fields &amp; Integrity Check</h3>
+          <div id="drawerFieldsList" class="fields-inspect"></div>
+        </section>
+
+        <!-- Review Controls -->
+        <section class="drawer-section">
+          <h3>Recruiter Review Controls</h3>
+          <form id="reviewForm" class="review-form">
+            <div id="drawerReadOnlyAlert" class="mode-notice mode-notice--compact hidden"></div>
+
+            <label id="overrideWrap" class="checkbox-row hidden">
+              <input type="checkbox" id="reviewOverride" />
+              <span>
+                This record has <code>reviewer_role="viewer"</code>. Confirm override as acting <strong>recruiter</strong> to save review changes.
+              </span>
+            </label>
+
+            <div class="form-grid">
+              <label class="field-group">
+                <span class="field-label">Update status</span>
+                <select id="reviewStatus" class="select">
+                  <option value="open">open</option>
+                  <option value="pending">pending</option>
+                  <option value="closed">closed</option>
+                </select>
+              </label>
+
+              <label class="field-group">
+                <span class="field-label">Reassign reviewer_role</span>
+                <select id="reviewReviewerRole" class="select">
+                  <option value="recruiter">recruiter</option>
+                  <option value="viewer">viewer</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field-group">
+              <span class="field-label">Review decision</span>
+              <select id="reviewDecision" class="select">
+                <option value="">— Select decision (optional) —</option>
+                <option value="approved">approved</option>
+                <option value="needs_info">needs_info</option>
+                <option value="hold">hold</option>
+                <option value="rejected">rejected</option>
+                <option value="no_change">no_change</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <div class="label-row">
+                <span class="field-label">Review notes (synthetic only — no PII)</span>
+                <span id="notesCounter" class="muted small">0 / 1000</span>
+              </div>
+              <textarea
+                id="reviewNotes"
+                class="textarea"
+                rows="3"
+                maxlength="1000"
+                placeholder="Record concise, non-PII review rationale..."
+              ></textarea>
+            </label>
+
+            <div class="drawer-actions">
+              <button type="submit" class="btn btn--primary" id="btnSubmitReview">
+                Save Review Decision
+              </button>
+              <button type="button" class="btn btn--secondary" id="btnCancelDrawer">
+                Close
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Audit History -->
+        <section class="drawer-section">
+          <h3>Working Copy Audit Trail</h3>
+          <div id="drawerHistory" class="history-list">
+            <p class="muted small">No review changes logged on this record yet.</p>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Toast Notification Stack -->
+    <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

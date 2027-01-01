@@ -1,0 +1,801 @@
+{
+  "captured_at": "2027-01-01T10:20:48.194Z",
+  "synthetic_only": true,
+  "note": "Captured from live local sandbox server using isolated temp working directory; mock-input.json and practice-data.csv untouched.",
+  "cases": {
+    "T01_reconcile": {
+      "label": "Reconciliation check",
+      "method": "GET",
+      "path": "/api/reconcile",
+      "http_status": 200,
+      "response": {
+        "matched": true,
+        "header_match": true,
+        "csv_headers": [
+          "application_id",
+          "role",
+          "status",
+          "submitted_date",
+          "reviewer_role"
+        ],
+        "expected_headers": [
+          "application_id",
+          "role",
+          "status",
+          "submitted_date",
+          "reviewer_role"
+        ],
+        "json_count": 24,
+        "csv_count": 24,
+        "missing_in_csv": [],
+        "missing_in_json": [],
+        "field_mismatches": [],
+        "checked_at": "2027-01-01T10:20:48.146Z"
+      }
+    },
+    "T01_filter_open": {
+      "label": "Filter status=open",
+      "method": "GET",
+      "path": "/api/applications?status=open",
+      "http_status": 200,
+      "response": {
+        "ok": true,
+        "filters_applied": {
+          "status": "open",
+          "role": "all",
+          "reviewer_role": "all",
+          "date_format": "all",
+          "flagged": "all",
+          "search": "",
+          "sort_by": "application_id",
+          "sort_dir": "asc"
+        },
+        "count": 9,
+        "kpis": {
+          "total": 24,
+          "open": 9,
+          "pending": 10,
+          "closed": 5,
+          "flagged": 0,
+          "missing_field_records": 0,
+          "invalid_records": 0,
+          "reviewed": 0,
+          "unreviewed": 24,
+          "role_counts": {
+            "owner": 10,
+            "agent": 8,
+            "requester": 6,
+            "other_or_missing": 0
+          },
+          "reviewer_role_counts": {
+            "recruiter": 15,
+            "viewer": 9,
+            "other_or_missing": 0
+          },
+          "date_format_counts": {
+            "synthetic_label": 24,
+            "iso_date": 0,
+            "iso_datetime": 0,
+            "missing": 0,
+            "malformed": 0
+          }
+        },
+        "application_ids": [
+          "APPLICATION-0011",
+          "APPLICATION-0015",
+          "APPLICATION-0016",
+          "APPLICATION-0017",
+          "APPLICATION-0018",
+          "APPLICATION-0020",
+          "APPLICATION-0022",
+          "APPLICATION-0023",
+          "APPLICATION-0024"
+        ]
+      }
+    },
+    "T01_review_success": {
+      "label": "Valid recruiter review on APPLICATION-0001",
+      "method": "POST",
+      "path": "/api/applications/APPLICATION-0001/review",
+      "http_status": 200,
+      "response": {
+        "ok": true,
+        "httpStatus": 200,
+        "message": "Review saved for APPLICATION-0001 (revision 1).",
+        "record": {
+          "application_id": "APPLICATION-0001",
+          "role": "owner",
+          "status": "open",
+          "submitted_date": "Submitted Date 1",
+          "reviewer_role": "recruiter",
+          "_raw_fields_present": [
+            "application_id",
+            "role",
+            "status",
+            "submitted_date",
+            "reviewer_role"
+          ],
+          "original_record": {
+            "application_id": "APPLICATION-0001",
+            "role": "owner",
+            "status": "pending",
+            "submitted_date": "Submitted Date 1",
+            "reviewer_role": "recruiter"
+          },
+          "validation": {
+            "index": 0,
+            "application_id": "APPLICATION-0001",
+            "valid": true,
+            "has_missing": false,
+            "date_format": "synthetic_label",
+            "missing_fields": [],
+            "errors": [],
+            "warnings": [
+              {
+                "index": 0,
+                "field": "submitted_date",
+                "code": "NON_ISO_SYNTHETIC_LABEL",
+                "message": "Preserved synthetic non-ISO date label \"Submitted Date 1\" verbatim without mutation."
+              }
+            ],
+            "field_status": {
+              "application_id": {
+                "present": true,
+                "valid": true,
+                "value": "APPLICATION-0001",
+                "code": null
+              },
+              "role": {
+                "present": true,
+                "valid": true,
+                "value": "owner",
+                "code": null
+              },
+              "status": {
+                "present": true,
+                "valid": true,
+                "value": "open",
+                "code": null
+              },
+              "submitted_date": {
+                "present": true,
+                "valid": true,
+                "value": "Submitted Date 1",
+                "format": "synthetic_label",
+                "code": null
+              },
+              "reviewer_role": {
+                "present": true,
+                "valid": true,
+                "value": "recruiter",
+                "code": null
+              }
+            }
+          },
+          "original_validation": {
+            "index": 0,
+            "application_id": "APPLICATION-0001",
+            "valid": true,
+            "has_missing": false,
+            "date_format": "synthetic_label",
+            "missing_fields": [],
+            "errors": [],
+            "warnings": [
+              {
+                "index": 0,
+                "field": "submitted_date",
+                "code": "NON_ISO_SYNTHETIC_LABEL",
+                "message": "Preserved synthetic non-ISO date label \"Submitted Date 1\" verbatim without mutation."
+              }
+            ],
+            "field_status": {
+              "application_id": {
+                "present": true,
+                "valid": true,
+                "value": "APPLICATION-0001",
+                "code": null
+              },
+              "role": {
+                "present": true,
+                "valid": true,
+                "value": "owner",
+                "code": null
+              },
+              "status": {
+                "present": true,
+                "valid": true,
+                "value": "pending",
+                "code": null
+              },
+              "submitted_date": {
+                "present": true,
+                "valid": true,
+                "value": "Submitted Date 1",
+                "format": "synthetic_label",
+                "code": null
+              },
+              "reviewer_role": {
+                "present": true,
+                "valid": true,
+                "value": "recruiter",
+                "code": null
+              }
+            }
+          },
+          "review": {
+            "state": "reviewed",
+            "decision": "approved",
+            "notes": "Synthetic test review.",
+            "reviewed_by_role": "recruiter",
+            "reviewed_at": "2027-01-01T10:20:48.332Z",
+            "override_viewer_assignment": false,
+            "revision": 1
+          },
+          "history": [
+            {
+              "revision": 1,
+              "timestamp": "2027-01-01T10:20:48.332Z",
+              "actor_role": "recruiter",
+              "action": "review_submitted",
+              "override_viewer_assignment": false,
+              "decision": "approved",
+              "notes": "Synthetic test review.",
+              "changes": {
+                "status": {
+                  "from": "pending",
+                  "to": "open"
+                },
+                "decision": {
+                  "from": null,
+                  "to": "approved"
+                },
+                "notes": {
+                  "from": "",
+                  "to": "Synthetic test review."
+                }
+              }
+            }
+          ]
+        },
+        "kpis": {
+          "total": 24,
+          "open": 10,
+          "pending": 9,
+          "closed": 5,
+          "flagged": 0,
+          "missing_field_records": 0,
+          "invalid_records": 0,
+          "reviewed": 1,
+          "unreviewed": 23,
+          "role_counts": {
+            "owner": 10,
+            "agent": 8,
+            "requester": 6,
+            "other_or_missing": 0
+          },
+          "reviewer_role_counts": {
+            "recruiter": 15,
+            "viewer": 9,
+            "other_or_missing": 0
+          },
+          "date_format_counts": {
+            "synthetic_label": 24,
+            "iso_date": 0,
+            "iso_datetime": 0,
+            "missing": 0,
+            "malformed": 0
+          }
+        }
+      }
+    },
+    "T02_empty_dataset": {
+      "label": "Empty dataset validation",
+      "method": "POST",
+      "path": "/api/validate",
+      "http_status": 422,
+      "response": {
+        "valid": false,
+        "empty": true,
+        "code": "EMPTY_DATASET",
+        "message": "Dataset is empty (0 records). No values were fabricated or imputed.",
+        "errors": [
+          {
+            "index": null,
+            "field": "$dataset",
+            "code": "EMPTY_DATASET",
+            "message": "At least 1 application record is required; received an empty array []."
+          }
+        ],
+        "warnings": [],
+        "results": [],
+        "summary": {
+          "total": 0,
+          "valid_records": 0,
+          "invalid_records": 0,
+          "missing_field_records": 0,
+          "duplicate_ids": [],
+          "open": 0,
+          "pending": 0,
+          "closed": 0
+        }
+      }
+    },
+    "T02_missing_fields": {
+      "label": "Missing required fields validation",
+      "method": "POST",
+      "path": "/api/validate",
+      "http_status": 422,
+      "response": {
+        "valid": false,
+        "empty": false,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed with 3 error(s) across 1 record(s).",
+        "errors": [
+          {
+            "index": 0,
+            "field": "role",
+            "code": "MISSING_FIELD",
+            "message": "role is required and cannot be empty.",
+            "received": null,
+            "allowed": [
+              "owner",
+              "agent",
+              "requester"
+            ]
+          },
+          {
+            "index": 0,
+            "field": "status",
+            "code": "MISSING_FIELD",
+            "message": "status is required and cannot be empty.",
+            "received": "",
+            "allowed": [
+              "open",
+              "pending",
+              "closed"
+            ]
+          },
+          {
+            "index": 0,
+            "field": "submitted_date",
+            "code": "MISSING_FIELD",
+            "message": "submitted_date is required and cannot be empty.",
+            "received": null
+          }
+        ],
+        "warnings": [],
+        "results": [
+          {
+            "index": 0,
+            "application_id": "APPLICATION-0050",
+            "valid": false,
+            "has_missing": true,
+            "date_format": "missing",
+            "missing_fields": [
+              "role",
+              "status",
+              "submitted_date"
+            ],
+            "errors": [
+              {
+                "index": 0,
+                "field": "role",
+                "code": "MISSING_FIELD",
+                "message": "role is required and cannot be empty.",
+                "received": null,
+                "allowed": [
+                  "owner",
+                  "agent",
+                  "requester"
+                ]
+              },
+              {
+                "index": 0,
+                "field": "status",
+                "code": "MISSING_FIELD",
+                "message": "status is required and cannot be empty.",
+                "received": "",
+                "allowed": [
+                  "open",
+                  "pending",
+                  "closed"
+                ]
+              },
+              {
+                "index": 0,
+                "field": "submitted_date",
+                "code": "MISSING_FIELD",
+                "message": "submitted_date is required and cannot be empty.",
+                "received": null
+              }
+            ],
+            "warnings": [],
+            "field_status": {
+              "application_id": {
+                "present": true,
+                "valid": true,
+                "value": "APPLICATION-0050",
+                "code": null
+              },
+              "role": {
+                "present": false,
+                "valid": false,
+                "code": "MISSING_FIELD"
+              },
+              "status": {
+                "present": false,
+                "valid": false,
+                "value": "",
+                "code": "MISSING_FIELD"
+              },
+              "submitted_date": {
+                "present": false,
+                "valid": false,
+                "value": null,
+                "format": "missing",
+                "code": "MISSING_FIELD"
+              },
+              "reviewer_role": {
+                "present": true,
+                "valid": true,
+                "value": "recruiter",
+                "code": null
+              }
+            }
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "valid_records": 0,
+          "invalid_records": 1,
+          "missing_field_records": 1,
+          "duplicate_ids": [],
+          "open": 0,
+          "pending": 0,
+          "closed": 0
+        }
+      }
+    },
+    "T03_invalid_enums": {
+      "label": "Invalid enum constraints",
+      "method": "POST",
+      "path": "/api/validate",
+      "http_status": 422,
+      "response": {
+        "valid": false,
+        "empty": false,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed with 3 error(s) across 1 record(s).",
+        "errors": [
+          {
+            "index": 0,
+            "field": "role",
+            "code": "INVALID_ENUM_ROLE",
+            "message": "role \"superadmin\" is not allowed. Expected one of: owner, agent, requester.",
+            "received": "superadmin",
+            "allowed": [
+              "owner",
+              "agent",
+              "requester"
+            ]
+          },
+          {
+            "index": 0,
+            "field": "status",
+            "code": "INVALID_ENUM_STATUS",
+            "message": "status \"archived\" is not allowed. Expected one of: open, pending, closed.",
+            "received": "archived",
+            "allowed": [
+              "open",
+              "pending",
+              "closed"
+            ]
+          },
+          {
+            "index": 0,
+            "field": "reviewer_role",
+            "code": "INVALID_ENUM_REVIEWER_ROLE",
+            "message": "reviewer_role \"guest\" is not allowed. Expected one of: recruiter, viewer.",
+            "received": "guest",
+            "allowed": [
+              "recruiter",
+              "viewer"
+            ]
+          }
+        ],
+        "warnings": [
+          {
+            "index": 0,
+            "field": "submitted_date",
+            "code": "NON_ISO_SYNTHETIC_LABEL",
+            "message": "Preserved synthetic non-ISO date label \"Submitted Date 3\" verbatim without mutation."
+          }
+        ],
+        "results": [
+          {
+            "index": 0,
+            "application_id": "APPLICATION-0051",
+            "valid": false,
+            "has_missing": false,
+            "date_format": "synthetic_label",
+            "missing_fields": [],
+            "errors": [
+              {
+                "index": 0,
+                "field": "role",
+                "code": "INVALID_ENUM_ROLE",
+                "message": "role \"superadmin\" is not allowed. Expected one of: owner, agent, requester.",
+                "received": "superadmin",
+                "allowed": [
+                  "owner",
+                  "agent",
+                  "requester"
+                ]
+              },
+              {
+                "index": 0,
+                "field": "status",
+                "code": "INVALID_ENUM_STATUS",
+                "message": "status \"archived\" is not allowed. Expected one of: open, pending, closed.",
+                "received": "archived",
+                "allowed": [
+                  "open",
+                  "pending",
+                  "closed"
+                ]
+              },
+              {
+                "index": 0,
+                "field": "reviewer_role",
+                "code": "INVALID_ENUM_REVIEWER_ROLE",
+                "message": "reviewer_role \"guest\" is not allowed. Expected one of: recruiter, viewer.",
+                "received": "guest",
+                "allowed": [
+                  "recruiter",
+                  "viewer"
+                ]
+              }
+            ],
+            "warnings": [
+              {
+                "index": 0,
+                "field": "submitted_date",
+                "code": "NON_ISO_SYNTHETIC_LABEL",
+                "message": "Preserved synthetic non-ISO date label \"Submitted Date 3\" verbatim without mutation."
+              }
+            ],
+            "field_status": {
+              "application_id": {
+                "present": true,
+                "valid": true,
+                "value": "APPLICATION-0051",
+                "code": null
+              },
+              "role": {
+                "present": true,
+                "valid": false,
+                "value": "superadmin",
+                "code": "INVALID_ENUM_ROLE"
+              },
+              "status": {
+                "present": true,
+                "valid": false,
+                "value": "archived",
+                "code": "INVALID_ENUM_STATUS"
+              },
+              "submitted_date": {
+                "present": true,
+                "valid": true,
+                "value": "Submitted Date 3",
+                "format": "synthetic_label",
+                "code": null
+              },
+              "reviewer_role": {
+                "present": true,
+                "valid": false,
+                "value": "guest",
+                "code": "INVALID_ENUM_REVIEWER_ROLE"
+              }
+            }
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "valid_records": 0,
+          "invalid_records": 1,
+          "missing_field_records": 0,
+          "duplicate_ids": [],
+          "open": 0,
+          "pending": 0,
+          "closed": 0
+        }
+      }
+    },
+    "T03_bad_id_and_date": {
+      "label": "Malformed application_id and impossible date",
+      "method": "POST",
+      "path": "/api/validate",
+      "http_status": 422,
+      "response": {
+        "valid": false,
+        "empty": false,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed with 2 error(s) across 1 record(s).",
+        "errors": [
+          {
+            "index": 0,
+            "field": "application_id",
+            "code": "INVALID_APPLICATION_ID",
+            "message": "application_id \"APP-1\" must match pattern APPLICATION-0001 (uppercase prefix + hyphen + at least 4 digits).",
+            "received": "APP-1"
+          },
+          {
+            "index": 0,
+            "field": "submitted_date",
+            "code": "INVALID_SUBMITTED_DATE",
+            "message": "Calendar date \"2027-02-30\" does not exist.",
+            "received": "2027-02-30"
+          }
+        ],
+        "warnings": [],
+        "results": [
+          {
+            "index": 0,
+            "application_id": "APP-1",
+            "valid": false,
+            "has_missing": false,
+            "date_format": "malformed",
+            "missing_fields": [],
+            "errors": [
+              {
+                "index": 0,
+                "field": "application_id",
+                "code": "INVALID_APPLICATION_ID",
+                "message": "application_id \"APP-1\" must match pattern APPLICATION-0001 (uppercase prefix + hyphen + at least 4 digits).",
+                "received": "APP-1"
+              },
+              {
+                "index": 0,
+                "field": "submitted_date",
+                "code": "INVALID_SUBMITTED_DATE",
+                "message": "Calendar date \"2027-02-30\" does not exist.",
+                "received": "2027-02-30"
+              }
+            ],
+            "warnings": [],
+            "field_status": {
+              "application_id": {
+                "present": true,
+                "valid": false,
+                "value": "APP-1",
+                "code": "INVALID_APPLICATION_ID"
+              },
+              "role": {
+                "present": true,
+                "valid": true,
+                "value": "requester",
+                "code": null
+              },
+              "status": {
+                "present": true,
+                "valid": true,
+                "value": "open",
+                "code": null
+              },
+              "submitted_date": {
+                "present": true,
+                "valid": false,
+                "value": "2027-02-30",
+                "format": "malformed",
+                "code": "INVALID_SUBMITTED_DATE"
+              },
+              "reviewer_role": {
+                "present": true,
+                "valid": true,
+                "value": "viewer",
+                "code": null
+              }
+            }
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "valid_records": 0,
+          "invalid_records": 1,
+          "missing_field_records": 0,
+          "duplicate_ids": [],
+          "open": 1,
+          "pending": 0,
+          "closed": 0
+        }
+      }
+    },
+    "T04_viewer_forbidden": {
+      "label": "RBAC viewer read-only enforcement",
+      "method": "POST",
+      "path": "/api/applications/APPLICATION-0001/review",
+      "http_status": 403,
+      "response": {
+        "ok": false,
+        "httpStatus": 403,
+        "code": "READ_ONLY_ROLE",
+        "errors": [
+          {
+            "field": "actor_role",
+            "code": "READ_ONLY_ROLE",
+            "message": "Viewer role is read-only. Switch acting role to \"recruiter\" to submit review decisions."
+          }
+        ]
+      }
+    },
+    "T05_iso_date_valid": {
+      "label": "ISO-8601 submitted_date accepted",
+      "method": "POST",
+      "path": "/api/validate",
+      "http_status": 200,
+      "response": {
+        "valid": true,
+        "empty": false,
+        "code": "VALID_DATASET",
+        "message": "All 1 records passed strict schema validation.",
+        "errors": [],
+        "warnings": [],
+        "results": [
+          {
+            "index": 0,
+            "application_id": "APPLICATION-0099",
+            "valid": true,
+            "has_missing": false,
+            "date_format": "iso_datetime",
+            "missing_fields": [],
+            "errors": [],
+            "warnings": [],
+            "field_status": {
+              "application_id": {
+                "present": true,
+                "valid": true,
+                "value": "APPLICATION-0099",
+                "code": null
+              },
+              "role": {
+                "present": true,
+                "valid": true,
+                "value": "agent",
+                "code": null
+              },
+              "status": {
+                "present": true,
+                "valid": true,
+                "value": "open",
+                "code": null
+              },
+              "submitted_date": {
+                "present": true,
+                "valid": true,
+                "value": "2027-01-01T10:30:00Z",
+                "format": "iso_datetime",
+                "code": null
+              },
+              "reviewer_role": {
+                "present": true,
+                "valid": true,
+                "value": "recruiter",
+                "code": null
+              }
+            }
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "valid_records": 1,
+          "invalid_records": 0,
+          "missing_field_records": 0,
+          "duplicate_ids": [],
+          "open": 1,
+          "pending": 0,
+          "closed": 0
+        }
+      }
+    }
+  }
+}

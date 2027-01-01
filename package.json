@@ -1,0 +1,19 @@
+{
+  "name": "swynex-recruiter-dashboard",
+  "version": "1.0.0",
+  "description": "Swynex Technologies simulated recruitment portal — Recruiter Dashboard (Curriculum V2 / Task 03). Synthetic data and local/sandbox execution only.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/run-tests.js",
+    "export": "node src/cli-export.js",
+    "check:secrets": "node src/check-secrets.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,77 @@
+{
+  "generated_at": "2027-01-01T10:20:48.410Z",
+  "source_checksums": {
+    "mock-input.json": "670ba7a426fe8141962693cb09b616ac2f6df7a5e280b127a30ec2adddbcf46d",
+    "practice-data.csv": "8471d7e6664c4f8782a28e4456694e560be44a4e4ca811487232a41ea36b3344",
+    "data-dictionary.csv": "7856cca3cfc3178d2f7976117f956d78af39366276d1a9f41dc786c17e224376"
+  },
+  "reconciliation": {
+    "matched": true,
+    "header_match": true,
+    "csv_headers": [
+      "application_id",
+      "role",
+      "status",
+      "submitted_date",
+      "reviewer_role"
+    ],
+    "expected_headers": [
+      "application_id",
+      "role",
+      "status",
+      "submitted_date",
+      "reviewer_role"
+    ],
+    "json_count": 24,
+    "csv_count": 24,
+    "missing_in_csv": [],
+    "missing_in_json": [],
+    "field_mismatches": [],
+    "checked_at": "2027-01-01T10:20:48.146Z"
+  },
+  "original_dataset_validation": {
+    "valid": true,
+    "code": "VALID_DATASET",
+    "message": "All 24 records passed strict schema validation.",
+    "error_count": 0,
+    "warning_count": 24
+  },
+  "observed_http_statuses": {
+    "T01_reconcile": {
+      "status": 200,
+      "code": "OK"
+    },
+    "T01_filter_open": {
+      "status": 200,
+      "code": "OK"
+    },
+    "T01_review_success": {
+      "status": 200,
+      "code": "OK"
+    },
+    "T02_empty_dataset": {
+      "status": 422,
+      "code": "EMPTY_DATASET"
+    },
+    "T02_missing_fields": {
+      "status": 422,
+      "code": "VALIDATION_FAILED"
+    },
+    "T03_invalid_enums": {
+      "status": 422,
+      "code": "VALIDATION_FAILED"
+    },
+    "T03_bad_id_and_date": {
+      "status": 422,
+      "code": "VALIDATION_FAILED"
+    },
+    "T04_viewer_forbidden": {
+      "status": 403,
+      "code": "READ_ONLY_ROLE"
+    },
+    "T05_iso_date_valid": {
+      "status": 200,
+      "code": "VALID_DATASET"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+# Environment variables & secrets
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*credentials*.json
+*secret*
+*secrets*
+*apikey*
+*api_key*
+!src/check-secrets.js
+
+# Dependency folders (Node & Python)
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build outputs & caches
+dist/
+build/
+out/
+coverage/
+.cache/
+*.tsbuildinfo
+
+# Logs & temporary files
+*.log
+!evidence/test-results.log
+*.tmp
+tmp/
+temp/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
